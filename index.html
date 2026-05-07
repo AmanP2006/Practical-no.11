@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HTML5 APIs Demo</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #141e30, #243b55);
+        color: white;
+    }
+
+    header {
+        text-align: center;
+        padding: 20px;
+        font-size: 26px;
+        font-weight: bold;
+    }
+
+    .container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.1);
+        padding: 20px;
+        border-radius: 15px;
+        width: 300px;
+        text-align: center;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    /* Drag & Drop Box */
+    #box {
+        width: 100px;
+        height: 100px;
+        background: #00c6ff;
+        margin: auto;
+        border-radius: 10px;
+        cursor: grab;
+    }
+
+    #dropzone {
+        width: 120px;
+        height: 120px;
+        border: 2px dashed white;
+        margin: 15px auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+    }
+
+    button {
+        padding: 8px 12px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    button:hover {
+        background: #00c6ff;
+        color: black;
+    }
+
+    p {
+        font-size: 14px;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    🌐 HTML5 APIs Demo
+</header>
+
+<div class="container">
+
+    <!-- Drag & Drop -->
+    <div class="card">
+        <h3>🟦 Drag & Drop API</h3>
+
+        <div id="box" draggable="true"></div>
+        <div id="dropzone">Drop Here</div>
+
+        <p>Drag the blue box into the drop area.</p>
+    </div>
+
+    <!-- Geolocation -->
+    <div class="card">
+        <h3>📍 Geolocation API</h3>
+
+        <button onclick="getLocation()">Get My Location</button>
+        <p id="location">Location will appear here</p>
+    </div>
+
+    <!-- Web Storage -->
+    <div class="card">
+        <h3>💾 Web Storage API</h3>
+
+        <input id="name" placeholder="Enter Name">
+        <br>
+        <button onclick="saveName()">Save</button>
+        <button onclick="showName()">Show</button>
+
+        <p id="stored"></p>
+    </div>
+
+</div>
+
+<script>
+/* ---------------- Drag & Drop ---------------- */
+const box = document.getElementById("box");
+const dropzone = document.getElementById("dropzone");
+
+box.addEventListener("dragstart", function(e) {
+    e.dataTransfer.setData("text", "box");
+});
+
+dropzone.addEventListener("dragover", function(e) {
+    e.preventDefault();
+});
+
+dropzone.addEventListener("drop", function(e) {
+    e.preventDefault();
+    dropzone.appendChild(box);
+});
+
+/* ---------------- Geolocation ---------------- */
+function getLocation() {
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(showPosition);
+    } else {
+        document.getElementById("location").innerText = "Not supported";
+    }
+}
+
+function showPosition(position) {
+    document.getElementById("location").innerText =
+        "Latitude: " + position.coords.latitude +
+        "\nLongitude: " + position.coords.longitude;
+}
+
+/* ---------------- Web Storage ---------------- */
+function saveName() {
+    let name = document.getElementById("name").value;
+    localStorage.setItem("username", name);
+    alert("Name saved!");
+}
+
+function showName() {
+    let stored = localStorage.getItem("username");
+    document.getElementById("stored").innerText = "Stored Name: " + stored;
+}
+</script>
+
+</body>
+</html>
